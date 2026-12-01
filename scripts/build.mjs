@@ -555,6 +555,7 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # Old WordPress addresses -> new pages
 ${REDIRECTS.map(([a, b]) => `RewriteRule ${rx(a)} ${b} [L,R=301]`).join('\n')}
